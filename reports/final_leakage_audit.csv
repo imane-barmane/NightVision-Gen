@@ -1,0 +1,4 @@
+comparison,max_similarity,threshold,suspected_leaks
+Train / Validation,0.9791697263717651,0.99,0
+Train / Test,0.8597718477249146,0.99,0
+Validation / Test,0.8130320906639099,0.99,0

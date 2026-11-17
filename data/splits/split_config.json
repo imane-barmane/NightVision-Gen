@@ -1,0 +1,17 @@
+{
+    "datasets": [
+        "LOL-v1",
+        "LOL-v2 Real"
+    ],
+    "seed": 42,
+    "patch_size": 128,
+    "phash_threshold": 5,
+    "feature_extractor": "ResNet18",
+    "feature_threshold": 0.99,
+    "train_size": 932,
+    "val_size": 102,
+    "test_size": 115,
+    "excluded_exact": 6,
+    "excluded_near": 134,
+    "scene_groups": 248
+}

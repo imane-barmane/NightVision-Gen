@@ -1,0 +1,24 @@
+{
+    "model": "A",
+    "architecture": "Conditional DDPM",
+    "training_from_scratch": true,
+    "training_budget_steps": 2000,
+    "selected_checkpoint": "model_A_step_1800.pt",
+    "selection_basis": "Comparison of checkpoints 1800 and 2000",
+    "selection_dataset": "Validation",
+    "validation_images": 102,
+    "evaluation_type": "Fixed 128x128 patches",
+    "ddim_steps": 50,
+    "ddim_eta": 0.0,
+    "seed": 42,
+    "metrics": {
+        "1800": {
+            "PSNR": 14.064278908414385,
+            "SSIM": 0.6084733009338379
+        },
+        "2000": {
+            "PSNR": 12.16902782774634,
+            "SSIM": 0.24726417660713196
+        }
+    }
+}

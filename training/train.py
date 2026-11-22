@@ -1,72 +1,13 @@
+import csv
+import os
 from pathlib import Path
 
 import torch
 from tqdm.auto import tqdm
 
 
-def train_one_epoch(diffusion, train_loader, optimizer,
-                    device, scaler=None, max_steps=None):
-
-    diffusion.train()
-    total_loss = 0.0
-    steps = 0
-
-    progress = tqdm(train_loader, desc="Entraînement")
-
-    for low, high in progress:
-
-        if max_steps is not None and steps >= max_steps:
-            break
-
-        low = low.to(device, non_blocking=True)
-        high = high.to(device, non_blocking=True)
-
-        optimizer.zero_grad(set_to_none=True)
-
-        with torch.autocast(
-            device_type=device.type,
-            enabled=(device.type == "cuda"),
-        ):
-            loss = diffusion(high, low)
-
-        if scaler is not None and scaler.is_enabled():
-            scaler.scale(loss).backward()
-            scaler.unscale_(optimizer)
-            torch.nn.utils.clip_grad_norm_(
-                diffusion.parameters(), max_norm=1.0
-            )
-            scaler.step(optimizer)
-            scaler.update()
-        else:
-            loss.backward()
-            torch.nn.utils.clip_grad_norm_(
-                diffusion.parameters(), max_norm=1.0
-            )
-            optimizer.step()
-
-        total_loss += loss.item()
-        steps += 1
-
-        progress.set_postfix(loss=f"{loss.item():.4f}")
-
-    return total_loss / max(steps, 1)
 
 
-def save_checkpoint(path, diffusion, optimizer,
-                    epoch, step, loss, scaler=None):
-
-    checkpoint = {
-        "epoch": epoch,
-        "step": step,
-        "model_state_dict": diffusion.state_dict(),
-        "optimizer_state_dict": optimizer.state_dict(),
-        "loss": loss,
-    }
-
-    if scaler is not None:
-        checkpoint["scaler_state_dict"] = scaler.state_dict()
-
-    torch.save(checkpoint, path)
 
 
 @torch.no_grad()
@@ -131,6 +72,7 @@ def train_model(
     validation_every=200,
     checkpoint_every=200,
     checkpoint_minutes=50,
+    ema=None,
 ):
 
     checkpoint_dir = Path(checkpoint_dir)
@@ -142,6 +84,10 @@ def train_model(
     last_checkpoint_time = time.monotonic()
 
     history = []
+
+    # Calcul de la loss moyenne entre deux validations
+    train_loss_sum = 0.0
+    train_loss_count = 0
 
     progress = tqdm(
         total=total_steps,
@@ -175,6 +121,7 @@ def train_model(
             )
 
         if scaler.is_enabled():
+            old_scale = scaler.get_scale()
             scaler.scale(loss).backward()
             scaler.unscale_(optimizer)
 
@@ -194,13 +141,31 @@ def train_model(
 
             optimizer.step()
 
+        if ema is not None:
+            # Ne pas mettre à jour EMA si AMP a ignoré
+            # l'étape à cause d'un gradient non fini.
+            optimizer_was_updated = (
+                not scaler.is_enabled()
+                or scaler.get_scale() >= old_scale
+            )
+
+            if optimizer_was_updated:
+                ema.update(diffusion)
+
         global_step += 1
         train_loss = loss.item()
+
+        train_loss_sum += train_loss
+        train_loss_count += 1
 
         progress.update(1)
         progress.set_postfix(train_loss=f"{train_loss:.5f}")
 
         if global_step % validation_every == 0:
+
+            mean_train_loss = (
+                train_loss_sum / train_loss_count
+            )
 
             val_loss = validate(
                 diffusion,
@@ -212,17 +177,40 @@ def train_model(
 
             history.append({
                 "step": global_step,
-                "train_loss": train_loss,
+                "train_loss": mean_train_loss,
                 "val_loss": val_loss
             })
 
+            # Enregistrer immédiatement les métriques sur disque
+
+            history_path = checkpoint_dir / "training_history.csv"
+            file_exists = history_path.exists()
+            needs_header = (
+                not file_exists or history_path.stat().st_size == 0
+            )
+
+            with history_path.open("a", newline="", encoding="utf-8") as f:
+                writer = csv.DictWriter(
+                    f,
+                    fieldnames=["step", "train_loss", "val_loss"]
+                )
+
+                if needs_header:
+                    writer.writeheader()
+
+                writer.writerow(history[-1])
+
             print(
                 f"Step {global_step} | "
-                f"Train: {train_loss:.6f} | "
+                f"Train: {mean_train_loss:.6f} | "
                 f"Validation: {val_loss:.6f}"
             )
 
             diffusion.train()
+
+            # Réinitialisation pour la période suivante
+            train_loss_sum = 0.0
+            train_loss_count = 0
 
         elapsed_minutes = (
             time.monotonic() - last_checkpoint_time
@@ -278,9 +266,6 @@ def train_model(
 
 def safe_save_checkpoint(checkpoint, path):
     """Sauvegarde avec fichier temporaire."""
-    from pathlib import Path
-    import os
-    import torch
 
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -289,3 +274,203 @@ def safe_save_checkpoint(checkpoint, path):
 
     torch.save(checkpoint, temporary_path)
     os.replace(temporary_path, path)
+
+
+def restore_ema(ema, checkpoint):
+    """Restaure les poids EMA d'un checkpoint."""
+
+    ema_state = checkpoint.get("ema_state_dict")
+
+    if ema_state is None:
+        # Compatibilité avec les anciens checkpoints.
+        # L'EMA démarre avec les poids actuels du modèle.
+        ema.ema_model.load_state_dict(
+            checkpoint["model_state_dict"]
+        )
+        print(
+            "Ancien checkpoint sans EMA : "
+            "initialisation à partir du modèle."
+        )
+    else:
+        ema.load_state_dict(ema_state)
+
+        saved_decay = checkpoint.get("ema_decay")
+        if saved_decay is not None:
+            ema.decay = saved_decay
+
+        print("Poids EMA restaurés.")
+
+    ema.ema_model.eval()
+
+    for param in ema.ema_model.parameters():
+        param.requires_grad_(False)
+
+
+def load_training_checkpoint(
+    checkpoint_path,
+    diffusion,
+    optimizer,
+    scaler,
+    ema=None,
+    device="cpu",
+):
+    """Restaure les états d'entraînement depuis un checkpoint fiable."""
+
+    checkpoint = torch.load(
+        checkpoint_path,
+        map_location=device,
+        weights_only=True,
+    )
+
+    diffusion.load_state_dict(
+        checkpoint["model_state_dict"]
+    )
+
+    optimizer.load_state_dict(
+        checkpoint["optimizer_state_dict"]
+    )
+
+    if checkpoint.get("scaler_state_dict") is not None:
+        scaler.load_state_dict(
+            checkpoint["scaler_state_dict"]
+        )
+
+    if ema is not None:
+        restore_ema(ema, checkpoint)
+
+    start_step = checkpoint["step"]
+
+    # Restaurer les états aléatoires après le chargement
+    # des modèles et de l'optimiseur.
+    restore_rng_states(checkpoint)
+
+    print(f"Checkpoint chargé : étape {start_step}")
+
+    return start_step, checkpoint
+
+
+def restore_rng_states(checkpoint):
+    """Restaure les états aléatoires sauvegardés."""
+
+
+    # Python
+    if "python_rng_state" in checkpoint:
+        random.setstate(
+            checkpoint["python_rng_state"]
+        )
+
+    # NumPy
+    if "numpy_rng_state" in checkpoint:
+        state = checkpoint["numpy_rng_state"]
+
+        # Les checkpoints récents stockent
+        # le tableau NumPy sous forme de tenseur.
+        if isinstance(state[1], torch.Tensor):
+            state = (
+                state[0],
+                state[1].cpu().numpy(),
+                state[2],
+                state[3],
+                state[4],
+            )
+
+        np.random.set_state(state)
+
+    # PyTorch CPU
+    if "torch_rng_state" in checkpoint:
+        torch.set_rng_state(
+            checkpoint["torch_rng_state"].cpu()
+        )
+
+    # PyTorch CUDA
+    if (
+        torch.cuda.is_available()
+        and "cuda_rng_state" in checkpoint
+    ):
+        saved_states = checkpoint["cuda_rng_state"]
+
+        if len(saved_states) == torch.cuda.device_count():
+            torch.cuda.set_rng_state_all(saved_states)
+        else:
+            print(
+                "Attention : nombre de GPU différent. "
+                "État CUDA non restauré."
+            )
+
+    print("États aléatoires restaurés.")
+
+
+def preview_checkpoint_cleanup(checkpoint_dir, keep_last=3):
+    """Affiche les checkpoints anciens sans les supprimer."""
+    import re
+
+    checkpoint_dir = Path(checkpoint_dir)
+    checkpoints = []
+
+    for path in checkpoint_dir.glob("model_A_step_*.pt"):
+        match = re.fullmatch(
+            r"model_A_step_(\\d+)\\.pt",
+            path.name
+        )
+        if match:
+            checkpoints.append((int(match.group(1)), path))
+
+    checkpoints.sort(key=lambda item: item[0])
+
+    to_keep = checkpoints[-keep_last:]
+    to_remove = checkpoints[:-keep_last]
+
+    print("À conserver :", [p.name for _, p in to_keep])
+    print("Candidats à supprimer :", [p.name for _, p in to_remove])
+
+    return [p for _, p in to_remove]
+
+
+def cleanup_checkpoints(
+    checkpoint_dir,
+    keep_last=3,
+    protected_steps=None,
+    dry_run=True,
+):
+    """Conserve les derniers checkpoints et les étapes protégées."""
+    import re
+
+    checkpoint_dir = Path(checkpoint_dir)
+    protected_steps = set(protected_steps or [])
+
+    checkpoints = []
+
+    for path in checkpoint_dir.glob("model_A_step_*.pt"):
+        match = re.fullmatch(
+            r"model_A_step_(\d+)\.pt",
+            path.name
+        )
+
+        if match:
+            checkpoints.append((int(match.group(1)), path))
+
+    checkpoints.sort(key=lambda item: item[0])
+
+    recent = {p for _, p in checkpoints[-keep_last:]}
+    protected = {
+        p for step, p in checkpoints
+        if step in protected_steps
+    }
+
+    to_keep = recent | protected
+    to_remove = [
+        p for _, p in checkpoints
+        if p not in to_keep
+    ]
+
+    print("Checkpoints conservés :", sorted(p.name for p in to_keep))
+    print("Candidats à supprimer :", [p.name for p in to_remove])
+
+    if dry_run:
+        print("Simulation uniquement : aucun fichier supprimé.")
+    else:
+        for path in to_remove:
+            path.unlink()
+        print("Nettoyage terminé.")
+
+    return to_remove

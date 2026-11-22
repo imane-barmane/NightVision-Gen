@@ -232,6 +232,12 @@ def train_model(
             checkpoint = {
                 "step": global_step,
                 "model_state_dict": diffusion.state_dict(),
+                "ema_state_dict": (
+                    ema.state_dict() if ema is not None else None
+                ),
+                "ema_decay": (
+                    ema.decay if ema is not None else None
+                ),
                 "optimizer_state_dict": optimizer.state_dict(),
                 "scaler_state_dict": scaler.state_dict(),
                 "loss": train_loss,

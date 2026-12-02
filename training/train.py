@@ -261,6 +261,56 @@ def train_model(
 
             safe_save_checkpoint(checkpoint, checkpoint_path)
 
+            # Sélection automatique du meilleur checkpoint.
+            # Le critère reste la MSE de validation du bruit.
+            if global_step % validation_every == 0:
+                import json
+                import shutil
+
+                metadata_path = checkpoint_dir / "best_checkpoint.json"
+                best_path = checkpoint_dir / "model_A_best_auto.pt"
+
+                best_loss = float("inf")
+
+                if metadata_path.exists():
+                    with metadata_path.open("r", encoding="utf-8") as f:
+                        previous_best = json.load(f)
+                    best_loss = float(previous_best["val_loss"])
+
+                if float(val_loss) < best_loss:
+                    # Copier le checkpoint complet dans un fichier
+                    # temporaire puis effectuer un remplacement atomique.
+                    temporary_best = checkpoint_dir / "model_A_best_auto.tmp"
+                    shutil.copy2(checkpoint_path, temporary_best)
+                    os.replace(temporary_best, best_path)
+
+                    best_info = {
+                        "step": global_step,
+                        "val_loss": float(val_loss),
+                        "criterion": "minimum_validation_noise_mse",
+                        "checkpoint": "model_A_best_auto.pt"
+                    }
+
+                    temporary_json = checkpoint_dir / "best_checkpoint.tmp"
+                    with temporary_json.open("w", encoding="utf-8") as f:
+                        json.dump(best_info, f, indent=4)
+
+                    os.replace(temporary_json, metadata_path)
+
+                    print(
+                        f"Nouveau meilleur checkpoint : {global_step} "
+                        f"| Validation MSE : {val_loss:.6f}"
+                    )
+
+            # Conserver les trois checkpoints ordinaires récents.
+            # Le fichier model_A_best_auto.pt est indépendant
+            # et n'est pas concerné par ce nettoyage.
+            cleanup_checkpoints(
+                checkpoint_dir,
+                keep_last=3,
+                dry_run=False
+            )
+
             print(f"Checkpoint : {checkpoint_path.name}")
             last_checkpoint_time = time.monotonic()
 

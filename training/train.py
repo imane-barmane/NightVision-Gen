@@ -405,6 +405,35 @@ def load_training_checkpoint(
     return start_step, checkpoint
 
 
+
+
+def restore_cuda_rng_compatible(states):
+    """Restaure les états CUDA sous forme de ByteTensors CPU."""
+    if states is None or not torch.cuda.is_available():
+        return
+
+    if isinstance(states, torch.Tensor):
+        states = [states]
+
+    converted_states = []
+
+    for state in states:
+        if isinstance(state, torch.Tensor):
+            state = state.detach().to(
+                device="cpu",
+                dtype=torch.uint8
+            )
+        else:
+            state = torch.as_tensor(
+                state,
+                dtype=torch.uint8,
+                device="cpu"
+            )
+
+        converted_states.append(state.contiguous())
+
+    torch.cuda.set_rng_state_all(converted_states)
+
 def restore_rng_states(checkpoint):
     """Restaure les états aléatoires sauvegardés."""
 
@@ -446,7 +475,7 @@ def restore_rng_states(checkpoint):
         saved_states = checkpoint["cuda_rng_state"]
 
         if len(saved_states) == torch.cuda.device_count():
-            torch.cuda.set_rng_state_all(saved_states)
+            restore_cuda_rng_compatible(saved_states)
         else:
             print(
                 "Attention : nombre de GPU différent. "

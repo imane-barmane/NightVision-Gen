@@ -54,6 +54,51 @@ class LowLightDataset(Dataset):
         return low, high
 
 
+
+class FixedPatchValidationDataset(Dataset):
+    """Validation reproductible avec patches centraux fixes."""
+
+    def __init__(self, df, patch_size=128):
+        self.df = df.reset_index(drop=True)
+        self.patch_size = patch_size
+
+    def __len__(self):
+        return len(self.df)
+
+    def __getitem__(self, index):
+        row = self.df.iloc[index]
+
+        low = Image.open(row["low_path"]).convert("RGB")
+        high = Image.open(row["high_path"]).convert("RGB")
+
+        if low.size != high.size:
+            raise ValueError(
+                f"Dimensions incompatibles pour l'image {index}"
+            )
+
+        w, h = low.size
+        p = self.patch_size
+
+        if w < p or h < p:
+            raise ValueError(
+                f"Image trop petite : {w}x{h}, patch demandé : {p}"
+            )
+
+        # Coordonnées du recadrage central
+        top = (h - p) // 2
+        left = (w - p) // 2
+
+        # Même recadrage pour Low et High
+        low = TF.crop(low, top, left, p, p)
+        high = TF.crop(high, top, left, p, p)
+
+        # Normalisation [-1, 1]
+        low = TF.to_tensor(low) * 2 - 1
+        high = TF.to_tensor(high) * 2 - 1
+
+        return low, high
+
+
 def get_dataloaders(
     train_df,
     val_df,

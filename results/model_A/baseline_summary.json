@@ -1,0 +1,9 @@
+{
+  "method": "original_low_image",
+  "split": "validation",
+  "n_images": 102,
+  "patch_size": 128,
+  "crop": "center",
+  "psnr_mean": 6.86461391661878,
+  "ssim_mean": 0.12098665774672054
+}

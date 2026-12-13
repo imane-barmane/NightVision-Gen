@@ -1,0 +1,68 @@
+{
+    "project": "NightVision Gen",
+    "experiment": "model_A_main_training",
+    "model": {
+        "name": "Conditional DDPM U-Net",
+        "in_channels": 6,
+        "out_channels": 3,
+        "parameters": 25306691,
+        "training_from_scratch": true,
+        "diffusion_timesteps": 1000,
+        "noise_schedule": "linear",
+        "clip_x0": true
+    },
+    "dataset": {
+        "sources": [
+            "LOL-v1",
+            "LOL-v2 Real Captured"
+        ],
+        "train_pairs": 932,
+        "validation_pairs": 102,
+        "test_pairs": 115,
+        "patch_size": 128,
+        "normalization": [
+            -1,
+            1
+        ],
+        "validation_crop": "fixed_center"
+    },
+    "training": {
+        "optimizer": "AdamW",
+        "initial_learning_rate": 0.0002,
+        "weight_decay": 0.0001,
+        "batch_size": 8,
+        "total_steps": 20000,
+        "validation_every": 200,
+        "checkpoint_every": 200,
+        "mixed_precision": true,
+        "ema_decay": 0.995,
+        "loss": "noise_prediction_MSE"
+    },
+    "reproducibility": {
+        "dataloader_seed": 42,
+        "validation_seed": 42,
+        "ddim_seed_rule": "42 + image_index",
+        "ddim_steps": 50,
+        "ddim_eta": 0.0,
+        "exact_dataloader_resume": false
+    },
+    "environment": {
+        "framework": "PyTorch",
+        "torch_version": "2.14.1+cu130",
+        "gpu": "Tesla T4",
+        "git_branch": "feature/train-model-a",
+        "git_commit": "b7513c4193b4dad365c1fb922c6ea7e6c4c1f0b6",
+        "gpu_training_hours": null,
+        "gpu_time_status": "not_recorded"
+    },
+    "results": {
+        "final_step": 20000,
+        "final_train_loss": 0.0098960880508821,
+        "final_validation_loss": 0.0098689426265012,
+        "best_noise_mse_step": 20000,
+        "best_noise_mse": 0.00986894262650122,
+        "best_checkpoint": "model_A_best_auto.pt",
+        "validation_psnr_20000_db": 11.4103,
+        "validation_ssim_20000": 0.5902
+    }
+}

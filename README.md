@@ -1,223 +1,96 @@
+
 # NightVision Gen
 
-## 1. Présentation du projet
+## Présentation
 
-NightVision Gen est un projet académique réalisé dans le cadre du module d'intelligence artificielle générative visuelle.
+NightVision Gen est un projet académique d'intelligence artificielle générative visuelle visant à améliorer les images en faible luminosité à l'aide de modèles de diffusion conditionnelle guidés par Retinex.
 
-L'objectif est de restaurer la visibilité des images en faible luminosité à l'aide d'un modèle de diffusion conditionnel guidé par Retinex, tout en préservant les structures et les objets utiles à la détection.
+Les modèles neuronaux de restauration ont été entraînés from scratch, sans poids préentraînés.
 
-Le générateur est entraîné entièrement from scratch, sans utiliser de poids préentraînés.
+## Équipe
 
-## 2. Objectifs
+- BARMANE Imane
+- TROMBATI Malak
 
-- Améliorer la visibilité des scènes nocturnes.
-- Réduire le bruit des images en faible luminosité.
-- Préserver les contours et les structures.
-- Étudier l'apport du guidage Retinex.
-- Évaluer l'utilité des images restaurées pour la détection d'objets.
+EMSI — Année universitaire 2026-2027.
 
-## 3. Architecture proposée
+## Méthodes étudiées
 
-Trois configurations seront étudiées :
+- Modèle A : DDPM conditionné par l'image sombre.
+- Modèle B : DDPM avec guidage Retinex.
+- Direct U-Net : restauration supervisée directe.
+- Gamma et CLAHE : méthodes classiques de référence.
 
-| Modèle | Architecture |
-|---|---|
-| A | DDPM conditionné par l'image sombre |
-| B | Modèle A + carte d'illumination Retinex |
-| C | Modèle B + perte de conservation des contours |
+La génération par diffusion utilise DDIM (50 étapes) et une fusion de patches chevauchants avec une fenêtre de Hann.
 
-Deux méthodes classiques seront également utilisées comme références : la correction gamma et CLAHE.
+## Datasets
 
-## 4. Datasets
+- [LOL-v1](https://www.kaggle.com/datasets/soumikrakshit/lol-dataset)
+- [LOL-v2 Real](https://huggingface.co/datasets/okhater/lolv2-real)
 
-- LOL-v1 : restauration d'images.
-- LOL-v2 Real Captured : restauration d'images.
-- ExDark : évaluation applicative de la détection d'objets.
+Après nettoyage, 1 149 paires ont été conservées :
 
-### Partitions LOL après nettoyage
+| Train | Validation | Test |
+|---:|---:|---:|
+| 932 | 102 | 115 |
 
-| Dataset | Train | Validation | Test |
-|---|---:|---:|---:|
-| LOL-v1 | 339 | 41 | 15 |
-| LOL-v2 Real | 593 | 61 | 100 |
-| Total | 932 | 102 | 115 |
+Le prétraitement comprend la détection des doublons, le contrôle des scènes similaires, les augmentations synchronisées et l'extraction de patches de 128 × 128 pixels.
 
-### Contrôle des fuites de données
+## Résultats
 
-Trois méthodes complémentaires ont été utilisées :
+### Comparaison en pleine résolution — Validation
 
-- SHA-256 : détection des doublons exacts.
-- pHash : détection des quasi-doublons.
-- ResNet18 gelé et similarité cosinus : comparaison dans un espace de caractéristiques.
+| Méthode | PSNR (dB) | SSIM |
+|---|---:|---:|
+| Image sombre | 7.96 | 0.1699 |
+| Gamma | 15.37 | 0.4877 |
+| CLAHE | 9.42 | 0.2937 |
+| **Direct U-Net** | **17.22** | **0.6883** |
+| Modèle A | 12.52 | 0.6682 |
 
-Au total, 140 paires ont été exclues des données initialement destinées à l'entraînement.
+### Comparaison historique A/B — 4 graines
 
-Après nettoyage et regroupement des scènes similaires, aucune correspondance suspecte supplémentaire n'a été détectée entre les partitions selon le seuil cosinus retenu de 0,99.
+| Modèle | PSNR (dB) | SSIM |
+|---|---:|---:|
+| A | 11.69 ± 0.33 | 0.5942 |
+| B | 11.79 ± 0.36 | 0.5945 |
 
-## 5. Prétraitement
+Les performances de A et B restent proches. Le Direct U-Net obtient les meilleures métriques en pleine résolution.
 
-- Conversion RGB.
-- Extraction de patches de 128 × 128 pixels.
-- Random Crop synchronisé.
-- Retournement horizontal synchronisé.
-- Normalisation dans l'intervalle [-1, 1].
-- Chargement des données avec PyTorch DataLoader.
+Sur les 115 images de test, le modèle A atteint un PSNR moyen de 12.41 dB et un SSIM de 0.6521.
 
-Les augmentations sont réservées à l'entraînement.
+## Livrables
 
-## 6. Technologies utilisées
+- Code source et notebooks expérimentaux.
+- Résultats quantitatifs et visualisations.
+- Dataset original.
+- Dataset généré : 217 images restaurées par A.
+- Article scientifique au format IEEE.
 
-- Python
-- PyTorch
-- Torchvision
-- NumPy
-- Pandas
-- Pillow
-- Scikit-learn
-- Matplotlib
-- Google Colab
-- Git et GitHub
+Les datasets et l'article sont fournis séparément du dépôt.
 
-## 7. Protocole d'évaluation
+## Technologies
 
-### Qualité de restauration
+Python, PyTorch, Torchvision, NumPy, Pandas, Matplotlib, OpenCV, Google Colab et Kaggle.
 
-- PSNR
-- SSIM
-- LPIPS
-- NIQE
-- Saturation et artefacts
-- Temps d'inférence DDIM
+## Limites et perspectives
 
-### Évaluation applicative
+- Présence d'artefacts chromatiques dans les images générées.
+- Coût d'inférence élevé des modèles de diffusion.
+- Partitions corrigées après l'entraînement initial de A et B, limitant la comparaison.
+- Perte du checkpoint final de B et de ses résultats détaillés par image. Les métriques agrégées sont conservées dans le notebook exécuté.
+- Modèle C, supervision dans l'espace des caractéristiques et évaluation ExDark non finalisés.
 
-Un détecteur préentraîné sur COCO et gelé sera utilisé sur les mêmes images ExDark avant et après restauration.
+## Références et ressources externes
 
-Les performances seront évaluées avec la mAP et le rappel.
+- U-Net — Ronneberger et al., 2015.
+- DDPM — Ho et al., 2020.
+- DDIM — Song et al., 2021.
+- [RetinexNet](https://github.com/weichen582/RetinexNet)
+- [Denoising Diffusion PyTorch](https://github.com/lucidrains/denoising-diffusion-pytorch)
 
-## 8. Reproductibilité
+## Déclaration d'utilisation de l'IA
 
-- Partitions fixes et versionnées.
-- Graine initiale : 42.
-- Configurations d'entraînement sauvegardées.
-- Budgets d'entraînement comparables.
-- Sauvegarde régulière des checkpoints.
-- Intervalles de confiance à 95 % par bootstrap.
+ChatGPT a été utilisé pour l'assistance à la conception, le débogage et la rédaction scientifique.
 
-## 9. Répartition du travail
-
-| Phase | Responsable |
-|---|---|
-| Préparation des données | BARMANE Imane |
-| Architecture DDPM | TROMBATI Malak |
-| Entraînement du modèle A | BARMANE Imane |
-| Retinex et modèle B | TROMBATI Malak |
-| Conservation des contours et modèle C | BARMANE Imane |
-| Évaluation de la restauration | TROMBATI Malak |
-| Détection ExDark | BARMANE Imane |
-| Ablation et analyse finale | TROMBATI Malak |
-
-Le rapport scientifique et la présentation seront réalisés conjointement.
-
-## 10. Ressources et références
-
-- LOL-v1 : https://www.kaggle.com/datasets/soumikrakshit/lol-dataset
-- LOL-v2 : https://huggingface.co/datasets/okhater/lolv2-real
-- RetinexNet : https://github.com/weichen582/RetinexNet
-- Denoising Diffusion PyTorch : https://github.com/lucidrains/denoising-diffusion-pytorch
-- ExDark : https://github.com/cs-chan/Exclusively-Dark-Image-Dataset
-
-## 11. Déclaration d'utilisation de l'intelligence artificielle
-
-ChatGPT a été utilisé comme assistant pédagogique et technique pour la compréhension des concepts, la planification du projet, la proposition de code, le débogage et la documentation.
-
-Les contributions individuelles sont identifiables dans l'historique Git du projet.
-
-Les éventuels codes externes repris ou adaptés seront déclarés au fur et à mesure du développement.
-
-## 12. État d'avancement
-
-- [x] Préparation des données
-- [x] Contrôle des fuites
-- [x] Création des partitions
-- [x] Dataset et DataLoaders
-- [ ] Architecture DDPM conditionnelle
-- [ ] Entraînement du modèle A
-- [ ] Entraînement du modèle B
-- [ ] Entraînement du modèle C
-- [ ] Évaluation de la restauration
-- [ ] Évaluation sur ExDark
-- [ ] Étude d'ablation
-- [ ] Rapport scientifique
-
-
-## AI Assistance and External Resources
-
-### AI Assistance
-
-ChatGPT was used as an assistance tool throughout
-the development of NightVision Gen, including:
-
-- Technical explanations and architecture design assistance.
-- Code generation, debugging and implementation support.
-- Experimental protocol design and result interpretation.
-- Documentation and scientific writing assistance.
-
-The project authors executed the experiments,
-reviewed the implementations and remain responsible
-for the submitted work and reported results.
-
-### External Resources
-
-The project relies on the following external resources:
-
-- PyTorch and Torchvision.
-- NumPy, Pandas, OpenCV and scikit-image.
-- Matplotlib, Pillow and tqdm.
-- KaggleHub and Hugging Face Hub.
-- Google Colab and Kaggle Notebooks.
-
-### Scientific Foundations
-
-The implemented architectures and algorithms are
-based on established research:
-
-- U-Net (Ronneberger et al., 2015).
-- DDPM (Ho et al., 2020).
-- DDIM (Song et al., 2021).
-- Retinex-based low-light image enhancement.
-
-### Datasets
-
-- LOL-v1:
-  https://www.kaggle.com/datasets/soumikrakshit/lol-dataset
-- LOL-v2 Real:
-  https://huggingface.co/datasets/okhater/lolv2-real
-
-### Training and Experimental Integrity
-
-The neural networks were trained from scratch,
-without pretrained model weights.
-
-Historical diffusion experiments and corrected-split
-experiments are reported separately because their
-evaluation protocols differ.
-
-Model C and the ExDark downstream detection
-evaluation were not completed within the project scope.
-
-
-## Model B — Reproducibility limitations
-
-The trained Model B checkpoint at iteration 19,000
-and its original per-image evaluation files were lost
-following a cloud storage synchronization failure.
-
-Aggregate metrics, training logs and illumination maps
-were recovered from the executed Model B notebook.
-
-No earlier checkpoint was substituted.
-Full-resolution Model B test outputs are unavailable.
-
-The generated dataset currently contains 217 images
-restored by Model A: 102 validation and 115 test images.
+Les étudiantes restent responsables des implémentations, des expériences et des résultats présentés.

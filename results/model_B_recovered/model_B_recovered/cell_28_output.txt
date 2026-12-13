@@ -1,0 +1,16 @@
+model_B/best_checkpoint.json 0 MB
+model_B/model_A_best_auto.pt 406 MB
+model_B/model_A_step_19600.pt 406 MB
+model_B/model_A_step_19800.pt 406 MB
+model_B/model_A_step_20000.pt 406 MB
+model_B/training_history.csv 0 MB
+{
+    "step": 19000,
+    "val_loss": 0.007455442471694493,
+    "criterion": "minimum_validation_noise_mse",
+    "checkpoint": "model_A_best_auto.pt"
+}
+model_A_best_auto.pt -> step 19000
+model_A_step_19600.pt -> step 19600
+model_A_step_19800.pt -> step 19800
+model_A_step_20000.pt -> step 20000

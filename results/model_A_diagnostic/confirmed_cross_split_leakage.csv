@@ -1,0 +1,5 @@
+train_index,val_index,type,identical_pixels,mae_pixels,max_difference,train_filename,val_filename
+398,57,low,False,5.315180555555555,34,00166.png,00165.png
+398,57,high,False,51.59674305555556,79,00166.png,00165.png
+683,96,low,False,11.187556944444445,101,00371.png,00369.png
+683,96,high,False,33.86462222222222,71,00371.png,00369.png

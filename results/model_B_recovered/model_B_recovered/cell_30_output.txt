@@ -1,0 +1,17 @@
+Checkpoint B : étape 19000
+          psnr   ssim
+seed_k               
+0       11.543  0.590
+1       11.694  0.592
+2       12.311  0.607
+3       11.593  0.588
+CONTRÔLE k=0 : attendu PSNR 11.543, SSIM 0.590 -> {'psnr': 11.543, 'ssim': 0.5903}
+           psnr    ssim
+method                 
+B       11.5430  0.5902
+clahe   14.6041  0.4155
+gamma   16.1691  0.5519
+low      6.8646  0.1210
+Luminosité : sombre 0.053 | référence 0.509 | B 0.526
+PSNR 1 échantillon : 11.88 | moyenne de 4 : 17.09
+['baselines_params.json', 'diagnostic_B.png', 'illum_sigma10.png', 'illum_sigma2.png', 'illum_sigma20.png', 'illum_sigma5.png', 'loss_curves_B.png', 'model_B_experiment_config.json', 'run_info_B.json', 'val_metrics_B.csv', 'val_metrics_B_multiseed.csv']

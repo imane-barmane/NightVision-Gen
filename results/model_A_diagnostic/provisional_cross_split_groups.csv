@@ -1,0 +1,10 @@
+corrected_scene_group,n_images,n_splits,splits,images,datasets
+239,3,2,"train, validation","00166.png, 00167.png, 00165.png",LOL-v2 Train
+274,12,2,"train, validation","00277.png, 00279.png, 00269.png, 00268.png, 00278.png, 00271.png, 00276.png, 00270.png, 00274.png, 00273.png, 00275.png, 00272.png",LOL-v2 Train
+286,18,2,"train, validation","00347.png, 00345.png, 00353.png, 00343.png, 00355.png, 00340.png, 00339.png, 00348.png, 00344.png, 00354.png, 00356.png, 00346.png, 00342.png, 00341.png, 00350.png, 00351.png, 00349.png, 00352.png",LOL-v2 Train
+288,7,2,"train, validation","00366.png, 00367.png, 00365.png, 00371.png, 00368.png, 00370.png, 00369.png",LOL-v2 Train
+294,12,2,"train, validation","00393.png, 00402.png, 00392.png, 00401.png, 00403.png, 00395.png, 00400.png, 00394.png, 00396.png, 00398.png, 00399.png, 00397.png",LOL-v2 Train
+315,2,2,"train, validation","00470.png, 00471.png",LOL-v2 Train
+316,2,2,"train, validation","00473.png, 00472.png",LOL-v2 Train
+343,6,2,"train, validation","00505.png, 00510.png, 00508.png, 00507.png, 00506.png, 00509.png",LOL-v2 Train
+416,6,2,"train, validation","00675.png, 00674.png, 00672.png, 00673.png, 00676.png, 00677.png",LOL-v2 Train

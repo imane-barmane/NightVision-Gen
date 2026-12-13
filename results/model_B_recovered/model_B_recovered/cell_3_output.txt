@@ -1,0 +1,9 @@
+/content/NightVision-Gen
+illumination OK | std brut 0.0193 -> lissé 0.0012
+conditionnement A/B OK (2, 4, 128, 128)
+modèle B (7 canaux) OK : perte 1.116, gradients, DDIM, image entière
+RetinexConditionedDiffusion OK : diffusion(high, low) -> perte 1.198
+figure de contrôle OK
+PSNR brut 7.17 | gamma* = 0.25 (26.40 dB) | CLAHE* = (8.0, 8) (8.67 dB)
+TOUS LES TESTS PHASE 4 PASSENT
+2.14.1+cu130 | Tesla T4

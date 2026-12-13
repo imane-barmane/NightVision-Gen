@@ -1,0 +1,2 @@
+Drive already mounted at /content/drive; to attempt to forcibly remount, call drive.mount("/content/drive", force_remount=True).
+écrit : {'gamma': 0.2, 'clahe_clip_limit': 40.0, 'clahe_tile': 2, 'selected_on': 'validation (PSNR moyen, images entières)', 'sigma_retinex': 5.0}

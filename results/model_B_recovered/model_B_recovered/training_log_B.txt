@@ -1,0 +1,529 @@
+Nouvel entraînement
+
+
+Step 200 | Train: 0.107885 | Validation: 0.036492
+Checkpoints conservés : ['model_A_step_200.pt']
+Candidats à supprimer : []
+Nettoyage terminé.
+Checkpoint : model_A_step_200.pt
+Step 400 | Train: 0.040148 | Validation: 0.027184
+Checkpoints conservés : ['model_A_step_200.pt', 'model_A_step_400.pt']
+Candidats à supprimer : []
+Nettoyage terminé.
+Checkpoint : model_A_step_400.pt
+Step 600 | Train: 0.032568 | Validation: 0.020513
+Checkpoints conservés : ['model_A_step_200.pt', 'model_A_step_400.pt', 'model_A_step_600.pt']
+Candidats à supprimer : []
+Nettoyage terminé.
+Checkpoint : model_A_step_600.pt
+Step 800 | Train: 0.026597 | Validation: 0.018902
+Checkpoints conservés : ['model_A_step_400.pt', 'model_A_step_600.pt', 'model_A_step_800.pt']
+Candidats à supprimer : ['model_A_step_200.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_800.pt
+Step 1000 | Train: 0.024912 | Validation: 0.019485
+Checkpoints conservés : ['model_A_step_1000.pt', 'model_A_step_600.pt', 'model_A_step_800.pt']
+Candidats à supprimer : ['model_A_step_400.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_1000.pt
+Step 1200 | Train: 0.022348 | Validation: 0.016625
+Checkpoints conservés : ['model_A_step_1000.pt', 'model_A_step_1200.pt', 'model_A_step_800.pt']
+Candidats à supprimer : ['model_A_step_600.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_1200.pt
+Step 1400 | Train: 0.017744 | Validation: 0.016281
+Checkpoints conservés : ['model_A_step_1000.pt', 'model_A_step_1200.pt', 'model_A_step_1400.pt']
+Candidats à supprimer : ['model_A_step_800.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_1400.pt
+Step 1600 | Train: 0.021815 | Validation: 0.015686
+Checkpoints conservés : ['model_A_step_1200.pt', 'model_A_step_1400.pt', 'model_A_step_1600.pt']
+Candidats à supprimer : ['model_A_step_1000.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_1600.pt
+Step 1800 | Train: 0.018411 | Validation: 0.013516
+Checkpoints conservés : ['model_A_step_1400.pt', 'model_A_step_1600.pt', 'model_A_step_1800.pt']
+Candidats à supprimer : ['model_A_step_1200.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_1800.pt
+Step 2000 | Train: 0.017666 | Validation: 0.013254
+Checkpoints conservés : ['model_A_step_1600.pt', 'model_A_step_1800.pt', 'model_A_step_2000.pt']
+Candidats à supprimer : ['model_A_step_1400.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_2000.pt
+Step 2200 | Train: 0.018486 | Validation: 0.012618
+Nouveau meilleur checkpoint : 2200 | Validation MSE : 0.012618
+Checkpoints conservés : ['model_A_step_1800.pt', 'model_A_step_2000.pt', 'model_A_step_2200.pt']
+Candidats à supprimer : ['model_A_step_1600.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_2200.pt
+Step 2400 | Train: 0.020309 | Validation: 0.012632
+Checkpoints conservés : ['model_A_step_2000.pt', 'model_A_step_2200.pt', 'model_A_step_2400.pt']
+Candidats à supprimer : ['model_A_step_1800.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_2400.pt
+Step 2600 | Train: 0.015756 | Validation: 0.012584
+Nouveau meilleur checkpoint : 2600 | Validation MSE : 0.012584
+Checkpoints conservés : ['model_A_step_2200.pt', 'model_A_step_2400.pt', 'model_A_step_2600.pt']
+Candidats à supprimer : ['model_A_step_2000.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_2600.pt
+Step 2800 | Train: 0.018329 | Validation: 0.012550
+Nouveau meilleur checkpoint : 2800 | Validation MSE : 0.012550
+Checkpoints conservés : ['model_A_step_2400.pt', 'model_A_step_2600.pt', 'model_A_step_2800.pt']
+Candidats à supprimer : ['model_A_step_2200.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_2800.pt
+Step 3000 | Train: 0.017592 | Validation: 0.012060
+Nouveau meilleur checkpoint : 3000 | Validation MSE : 0.012060
+Checkpoints conservés : ['model_A_step_2600.pt', 'model_A_step_2800.pt', 'model_A_step_3000.pt']
+Candidats à supprimer : ['model_A_step_2400.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_3000.pt
+Step 3200 | Train: 0.014705 | Validation: 0.011387
+Nouveau meilleur checkpoint : 3200 | Validation MSE : 0.011387
+Checkpoints conservés : ['model_A_step_2800.pt', 'model_A_step_3000.pt', 'model_A_step_3200.pt']
+Candidats à supprimer : ['model_A_step_2600.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_3200.pt
+Step 3400 | Train: 0.014518 | Validation: 0.011819
+Checkpoints conservés : ['model_A_step_3000.pt', 'model_A_step_3200.pt', 'model_A_step_3400.pt']
+Candidats à supprimer : ['model_A_step_2800.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_3400.pt
+Step 3600 | Train: 0.015128 | Validation: 0.011759
+Checkpoints conservés : ['model_A_step_3200.pt', 'model_A_step_3400.pt', 'model_A_step_3600.pt']
+Candidats à supprimer : ['model_A_step_3000.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_3600.pt
+Step 3800 | Train: 0.016927 | Validation: 0.011254
+Nouveau meilleur checkpoint : 3800 | Validation MSE : 0.011254
+Checkpoints conservés : ['model_A_step_3400.pt', 'model_A_step_3600.pt', 'model_A_step_3800.pt']
+Candidats à supprimer : ['model_A_step_3200.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_3800.pt
+Step 4000 | Train: 0.014254 | Validation: 0.010818
+Nouveau meilleur checkpoint : 4000 | Validation MSE : 0.010818
+Checkpoints conservés : ['model_A_step_3600.pt', 'model_A_step_3800.pt', 'model_A_step_4000.pt']
+Candidats à supprimer : ['model_A_step_3400.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_4000.pt
+Step 4200 | Train: 0.017681 | Validation: 0.012836
+Checkpoints conservés : ['model_A_step_3800.pt', 'model_A_step_4000.pt', 'model_A_step_4200.pt']
+Candidats à supprimer : ['model_A_step_3600.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_4200.pt
+Step 4400 | Train: 0.015977 | Validation: 0.011460
+Checkpoints conservés : ['model_A_step_4000.pt', 'model_A_step_4200.pt', 'model_A_step_4400.pt']
+Candidats à supprimer : ['model_A_step_3800.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_4400.pt
+Step 4600 | Train: 0.012989 | Validation: 0.010423
+Nouveau meilleur checkpoint : 4600 | Validation MSE : 0.010423
+Checkpoints conservés : ['model_A_step_4200.pt', 'model_A_step_4400.pt', 'model_A_step_4600.pt']
+Candidats à supprimer : ['model_A_step_4000.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_4600.pt
+Step 4800 | Train: 0.014976 | Validation: 0.010038
+Nouveau meilleur checkpoint : 4800 | Validation MSE : 0.010038
+Checkpoints conservés : ['model_A_step_4400.pt', 'model_A_step_4600.pt', 'model_A_step_4800.pt']
+Candidats à supprimer : ['model_A_step_4200.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_4800.pt
+Step 5000 | Train: 0.016261 | Validation: 0.010667
+Checkpoints conservés : ['model_A_step_4600.pt', 'model_A_step_4800.pt', 'model_A_step_5000.pt']
+Candidats à supprimer : ['model_A_step_4400.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_5000.pt
+Step 5200 | Train: 0.015362 | Validation: 0.009709
+Nouveau meilleur checkpoint : 5200 | Validation MSE : 0.009709
+Checkpoints conservés : ['model_A_step_4800.pt', 'model_A_step_5000.pt', 'model_A_step_5200.pt']
+Candidats à supprimer : ['model_A_step_4600.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_5200.pt
+Step 5400 | Train: 0.012919 | Validation: 0.010013
+Checkpoints conservés : ['model_A_step_5000.pt', 'model_A_step_5200.pt', 'model_A_step_5400.pt']
+Candidats à supprimer : ['model_A_step_4800.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_5400.pt
+Step 5600 | Train: 0.014015 | Validation: 0.011108
+Checkpoints conservés : ['model_A_step_5200.pt', 'model_A_step_5400.pt', 'model_A_step_5600.pt']
+Candidats à supprimer : ['model_A_step_5000.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_5600.pt
+Step 5800 | Train: 0.016669 | Validation: 0.009796
+Checkpoints conservés : ['model_A_step_5400.pt', 'model_A_step_5600.pt', 'model_A_step_5800.pt']
+Candidats à supprimer : ['model_A_step_5200.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_5800.pt
+Step 6000 | Train: 0.013627 | Validation: 0.010126
+Checkpoints conservés : ['model_A_step_5600.pt', 'model_A_step_5800.pt', 'model_A_step_6000.pt']
+Candidats à supprimer : ['model_A_step_5400.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_6000.pt
+Step 6200 | Train: 0.013270 | Validation: 0.009699
+Nouveau meilleur checkpoint : 6200 | Validation MSE : 0.009699
+Checkpoints conservés : ['model_A_step_5800.pt', 'model_A_step_6000.pt', 'model_A_step_6200.pt']
+Candidats à supprimer : ['model_A_step_5600.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_6200.pt
+Step 6400 | Train: 0.015789 | Validation: 0.011679
+Checkpoints conservés : ['model_A_step_6000.pt', 'model_A_step_6200.pt', 'model_A_step_6400.pt']
+Candidats à supprimer : ['model_A_step_5800.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_6400.pt
+Step 6600 | Train: 0.012397 | Validation: 0.009591
+Nouveau meilleur checkpoint : 6600 | Validation MSE : 0.009591
+Checkpoints conservés : ['model_A_step_6200.pt', 'model_A_step_6400.pt', 'model_A_step_6600.pt']
+Candidats à supprimer : ['model_A_step_6000.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_6600.pt
+Step 6800 | Train: 0.013558 | Validation: 0.009746
+Checkpoints conservés : ['model_A_step_6400.pt', 'model_A_step_6600.pt', 'model_A_step_6800.pt']
+Candidats à supprimer : ['model_A_step_6200.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_6800.pt
+Step 7000 | Train: 0.013586 | Validation: 0.009432
+Nouveau meilleur checkpoint : 7000 | Validation MSE : 0.009432
+Checkpoints conservés : ['model_A_step_6600.pt', 'model_A_step_6800.pt', 'model_A_step_7000.pt']
+Candidats à supprimer : ['model_A_step_6400.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_7000.pt
+Step 7200 | Train: 0.014019 | Validation: 0.010211
+Checkpoints conservés : ['model_A_step_6800.pt', 'model_A_step_7000.pt', 'model_A_step_7200.pt']
+Candidats à supprimer : ['model_A_step_6600.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_7200.pt
+Step 7400 | Train: 0.013212 | Validation: 0.009353
+Nouveau meilleur checkpoint : 7400 | Validation MSE : 0.009353
+Checkpoints conservés : ['model_A_step_7000.pt', 'model_A_step_7200.pt', 'model_A_step_7400.pt']
+Candidats à supprimer : ['model_A_step_6800.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_7400.pt
+Step 7600 | Train: 0.013740 | Validation: 0.009124
+Nouveau meilleur checkpoint : 7600 | Validation MSE : 0.009124
+Checkpoints conservés : ['model_A_step_7200.pt', 'model_A_step_7400.pt', 'model_A_step_7600.pt']
+Candidats à supprimer : ['model_A_step_7000.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_7600.pt
+Step 7800 | Train: 0.013591 | Validation: 0.009705
+Checkpoints conservés : ['model_A_step_7400.pt', 'model_A_step_7600.pt', 'model_A_step_7800.pt']
+Candidats à supprimer : ['model_A_step_7200.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_7800.pt
+Step 8000 | Train: 0.012338 | Validation: 0.008661
+Nouveau meilleur checkpoint : 8000 | Validation MSE : 0.008661
+Checkpoints conservés : ['model_A_step_7600.pt', 'model_A_step_7800.pt', 'model_A_step_8000.pt']
+Candidats à supprimer : ['model_A_step_7400.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_8000.pt
+Step 8200 | Train: 0.011679 | Validation: 0.009295
+Checkpoints conservés : ['model_A_step_7800.pt', 'model_A_step_8000.pt', 'model_A_step_8200.pt']
+Candidats à supprimer : ['model_A_step_7600.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_8200.pt
+Step 8400 | Train: 0.014056 | Validation: 0.009718
+Checkpoints conservés : ['model_A_step_8000.pt', 'model_A_step_8200.pt', 'model_A_step_8400.pt']
+Candidats à supprimer : ['model_A_step_7800.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_8400.pt
+Step 8600 | Train: 0.013777 | Validation: 0.009239
+Checkpoints conservés : ['model_A_step_8200.pt', 'model_A_step_8400.pt', 'model_A_step_8600.pt']
+Candidats à supprimer : ['model_A_step_8000.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_8600.pt
+Step 8800 | Train: 0.013398 | Validation: 0.008981
+Checkpoints conservés : ['model_A_step_8400.pt', 'model_A_step_8600.pt', 'model_A_step_8800.pt']
+Candidats à supprimer : ['model_A_step_8200.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_8800.pt
+Step 9000 | Train: 0.013372 | Validation: 0.008968
+Checkpoints conservés : ['model_A_step_8600.pt', 'model_A_step_8800.pt', 'model_A_step_9000.pt']
+Candidats à supprimer : ['model_A_step_8400.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_9000.pt
+Step 9200 | Train: 0.013132 | Validation: 0.009017
+Checkpoints conservés : ['model_A_step_8800.pt', 'model_A_step_9000.pt', 'model_A_step_9200.pt']
+Candidats à supprimer : ['model_A_step_8600.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_9200.pt
+Step 9400 | Train: 0.013270 | Validation: 0.008834
+Checkpoints conservés : ['model_A_step_9000.pt', 'model_A_step_9200.pt', 'model_A_step_9400.pt']
+Candidats à supprimer : ['model_A_step_8800.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_9400.pt
+Step 9600 | Train: 0.013448 | Validation: 0.008781
+Checkpoints conservés : ['model_A_step_9200.pt', 'model_A_step_9400.pt', 'model_A_step_9600.pt']
+Candidats à supprimer : ['model_A_step_9000.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_9600.pt
+Step 9800 | Train: 0.011279 | Validation: 0.009016
+Checkpoints conservés : ['model_A_step_9400.pt', 'model_A_step_9600.pt', 'model_A_step_9800.pt']
+Candidats à supprimer : ['model_A_step_9200.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_9800.pt
+Step 10000 | Train: 0.012510 | Validation: 0.008883
+Checkpoints conservés : ['model_A_step_10000.pt', 'model_A_step_9600.pt', 'model_A_step_9800.pt']
+Candidats à supprimer : ['model_A_step_9400.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_10000.pt
+Step 10200 | Train: 0.010355 | Validation: 0.008408
+Nouveau meilleur checkpoint : 10200 | Validation MSE : 0.008408
+Checkpoints conservés : ['model_A_step_10000.pt', 'model_A_step_10200.pt', 'model_A_step_9800.pt']
+Candidats à supprimer : ['model_A_step_9600.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_10200.pt
+Step 10400 | Train: 0.013018 | Validation: 0.009178
+Checkpoints conservés : ['model_A_step_10000.pt', 'model_A_step_10200.pt', 'model_A_step_10400.pt']
+Candidats à supprimer : ['model_A_step_9800.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_10400.pt
+Step 10600 | Train: 0.011242 | Validation: 0.008783
+Checkpoints conservés : ['model_A_step_10200.pt', 'model_A_step_10400.pt', 'model_A_step_10600.pt']
+Candidats à supprimer : ['model_A_step_10000.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_10600.pt
+Step 10800 | Train: 0.011473 | Validation: 0.008467
+Checkpoints conservés : ['model_A_step_10400.pt', 'model_A_step_10600.pt', 'model_A_step_10800.pt']
+Candidats à supprimer : ['model_A_step_10200.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_10800.pt
+Step 11000 | Train: 0.012493 | Validation: 0.008833
+Checkpoints conservés : ['model_A_step_10600.pt', 'model_A_step_10800.pt', 'model_A_step_11000.pt']
+Candidats à supprimer : ['model_A_step_10400.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_11000.pt
+Step 11200 | Train: 0.011738 | Validation: 0.008548
+Checkpoints conservés : ['model_A_step_10800.pt', 'model_A_step_11000.pt', 'model_A_step_11200.pt']
+Candidats à supprimer : ['model_A_step_10600.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_11200.pt
+Step 11400 | Train: 0.013077 | Validation: 0.008785
+Checkpoints conservés : ['model_A_step_11000.pt', 'model_A_step_11200.pt', 'model_A_step_11400.pt']
+Candidats à supprimer : ['model_A_step_10800.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_11400.pt
+Step 11600 | Train: 0.010918 | Validation: 0.008054
+Nouveau meilleur checkpoint : 11600 | Validation MSE : 0.008054
+Checkpoints conservés : ['model_A_step_11200.pt', 'model_A_step_11400.pt', 'model_A_step_11600.pt']
+Candidats à supprimer : ['model_A_step_11000.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_11600.pt
+Step 11800 | Train: 0.010208 | Validation: 0.008585
+Checkpoints conservés : ['model_A_step_11400.pt', 'model_A_step_11600.pt', 'model_A_step_11800.pt']
+Candidats à supprimer : ['model_A_step_11200.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_11800.pt
+Step 12000 | Train: 0.012049 | Validation: 0.008088
+Checkpoints conservés : ['model_A_step_11600.pt', 'model_A_step_11800.pt', 'model_A_step_12000.pt']
+Candidats à supprimer : ['model_A_step_11400.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_12000.pt
+Step 12200 | Train: 0.011993 | Validation: 0.008408
+Checkpoints conservés : ['model_A_step_11800.pt', 'model_A_step_12000.pt', 'model_A_step_12200.pt']
+Candidats à supprimer : ['model_A_step_11600.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_12200.pt
+Step 12400 | Train: 0.014530 | Validation: 0.008663
+Checkpoints conservés : ['model_A_step_12000.pt', 'model_A_step_12200.pt', 'model_A_step_12400.pt']
+Candidats à supprimer : ['model_A_step_11800.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_12400.pt
+Step 12600 | Train: 0.011555 | Validation: 0.008627
+Checkpoints conservés : ['model_A_step_12200.pt', 'model_A_step_12400.pt', 'model_A_step_12600.pt']
+Candidats à supprimer : ['model_A_step_12000.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_12600.pt
+Step 12800 | Train: 0.012107 | Validation: 0.008548
+Checkpoints conservés : ['model_A_step_12400.pt', 'model_A_step_12600.pt', 'model_A_step_12800.pt']
+Candidats à supprimer : ['model_A_step_12200.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_12800.pt
+Step 13000 | Train: 0.011315 | Validation: 0.008000
+Nouveau meilleur checkpoint : 13000 | Validation MSE : 0.008000
+Checkpoints conservés : ['model_A_step_12600.pt', 'model_A_step_12800.pt', 'model_A_step_13000.pt']
+Candidats à supprimer : ['model_A_step_12400.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_13000.pt
+Step 13200 | Train: 0.011958 | Validation: 0.008119
+Checkpoints conservés : ['model_A_step_12800.pt', 'model_A_step_13000.pt', 'model_A_step_13200.pt']
+Candidats à supprimer : ['model_A_step_12600.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_13200.pt
+Step 13400 | Train: 0.010756 | Validation: 0.008179
+Checkpoints conservés : ['model_A_step_13000.pt', 'model_A_step_13200.pt', 'model_A_step_13400.pt']
+Candidats à supprimer : ['model_A_step_12800.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_13400.pt
+Step 13600 | Train: 0.011752 | Validation: 0.008517
+Checkpoints conservés : ['model_A_step_13200.pt', 'model_A_step_13400.pt', 'model_A_step_13600.pt']
+Candidats à supprimer : ['model_A_step_13000.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_13600.pt
+Step 13800 | Train: 0.010831 | Validation: 0.008049
+Checkpoints conservés : ['model_A_step_13400.pt', 'model_A_step_13600.pt', 'model_A_step_13800.pt']
+Candidats à supprimer : ['model_A_step_13200.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_13800.pt
+Step 14000 | Train: 0.012784 | Validation: 0.008325
+Checkpoints conservés : ['model_A_step_13600.pt', 'model_A_step_13800.pt', 'model_A_step_14000.pt']
+Candidats à supprimer : ['model_A_step_13400.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_14000.pt
+Step 14200 | Train: 0.011384 | Validation: 0.007901
+Nouveau meilleur checkpoint : 14200 | Validation MSE : 0.007901
+Checkpoints conservés : ['model_A_step_13800.pt', 'model_A_step_14000.pt', 'model_A_step_14200.pt']
+Candidats à supprimer : ['model_A_step_13600.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_14200.pt
+Step 14400 | Train: 0.010903 | Validation: 0.007822
+Nouveau meilleur checkpoint : 14400 | Validation MSE : 0.007822
+Checkpoints conservés : ['model_A_step_14000.pt', 'model_A_step_14200.pt', 'model_A_step_14400.pt']
+Candidats à supprimer : ['model_A_step_13800.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_14400.pt
+Step 14600 | Train: 0.012079 | Validation: 0.010867
+Checkpoints conservés : ['model_A_step_14200.pt', 'model_A_step_14400.pt', 'model_A_step_14600.pt']
+Candidats à supprimer : ['model_A_step_14000.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_14600.pt
+Step 14800 | Train: 0.010265 | Validation: 0.008229
+Checkpoints conservés : ['model_A_step_14400.pt', 'model_A_step_14600.pt', 'model_A_step_14800.pt']
+Candidats à supprimer : ['model_A_step_14200.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_14800.pt
+Step 15000 | Train: 0.010736 | Validation: 0.007872
+Checkpoints conservés : ['model_A_step_14600.pt', 'model_A_step_14800.pt', 'model_A_step_15000.pt']
+Candidats à supprimer : ['model_A_step_14400.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_15000.pt
+Step 15200 | Train: 0.011337 | Validation: 0.008022
+Checkpoints conservés : ['model_A_step_14800.pt', 'model_A_step_15000.pt', 'model_A_step_15200.pt']
+Candidats à supprimer : ['model_A_step_14600.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_15200.pt
+Step 15400 | Train: 0.010119 | Validation: 0.008346
+Checkpoints conservés : ['model_A_step_15000.pt', 'model_A_step_15200.pt', 'model_A_step_15400.pt']
+Candidats à supprimer : ['model_A_step_14800.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_15400.pt
+Step 15600 | Train: 0.011000 | Validation: 0.007630
+Nouveau meilleur checkpoint : 15600 | Validation MSE : 0.007630
+Checkpoints conservés : ['model_A_step_15200.pt', 'model_A_step_15400.pt', 'model_A_step_15600.pt']
+Candidats à supprimer : ['model_A_step_15000.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_15600.pt
+Step 15800 | Train: 0.011100 | Validation: 0.008851
+Checkpoints conservés : ['model_A_step_15400.pt', 'model_A_step_15600.pt', 'model_A_step_15800.pt']
+Candidats à supprimer : ['model_A_step_15200.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_15800.pt
+Step 16000 | Train: 0.010556 | Validation: 0.008319
+Checkpoints conservés : ['model_A_step_15600.pt', 'model_A_step_15800.pt', 'model_A_step_16000.pt']
+Candidats à supprimer : ['model_A_step_15400.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_16000.pt
+Step 16200 | Train: 0.011712 | Validation: 0.007798
+Checkpoints conservés : ['model_A_step_15800.pt', 'model_A_step_16000.pt', 'model_A_step_16200.pt']
+Candidats à supprimer : ['model_A_step_15600.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_16200.pt
+Step 16400 | Train: 0.014204 | Validation: 0.007830
+Checkpoints conservés : ['model_A_step_16000.pt', 'model_A_step_16200.pt', 'model_A_step_16400.pt']
+Candidats à supprimer : ['model_A_step_15800.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_16400.pt
+Step 16600 | Train: 0.011000 | Validation: 0.007817
+Checkpoints conservés : ['model_A_step_16200.pt', 'model_A_step_16400.pt', 'model_A_step_16600.pt']
+Candidats à supprimer : ['model_A_step_16000.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_16600.pt
+Step 16800 | Train: 0.008069 | Validation: 0.007683
+Checkpoints conservés : ['model_A_step_16400.pt', 'model_A_step_16600.pt', 'model_A_step_16800.pt']
+Candidats à supprimer : ['model_A_step_16200.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_16800.pt
+Step 17000 | Train: 0.011805 | Validation: 0.008006
+Checkpoints conservés : ['model_A_step_16600.pt', 'model_A_step_16800.pt', 'model_A_step_17000.pt']
+Candidats à supprimer : ['model_A_step_16400.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_17000.pt
+Step 17200 | Train: 0.009033 | Validation: 0.007698
+Checkpoints conservés : ['model_A_step_16800.pt', 'model_A_step_17000.pt', 'model_A_step_17200.pt']
+Candidats à supprimer : ['model_A_step_16600.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_17200.pt
+Step 17400 | Train: 0.009849 | Validation: 0.007582
+Nouveau meilleur checkpoint : 17400 | Validation MSE : 0.007582
+Checkpoints conservés : ['model_A_step_17000.pt', 'model_A_step_17200.pt', 'model_A_step_17400.pt']
+Candidats à supprimer : ['model_A_step_16800.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_17400.pt
+Step 17600 | Train: 0.010805 | Validation: 0.007665
+Checkpoints conservés : ['model_A_step_17200.pt', 'model_A_step_17400.pt', 'model_A_step_17600.pt']
+Candidats à supprimer : ['model_A_step_17000.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_17600.pt
+Step 17800 | Train: 0.011793 | Validation: 0.007997
+Checkpoints conservés : ['model_A_step_17400.pt', 'model_A_step_17600.pt', 'model_A_step_17800.pt']
+Candidats à supprimer : ['model_A_step_17200.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_17800.pt
+Step 18000 | Train: 0.011992 | Validation: 0.007742
+Checkpoints conservés : ['model_A_step_17600.pt', 'model_A_step_17800.pt', 'model_A_step_18000.pt']
+Candidats à supprimer : ['model_A_step_17400.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_18000.pt
+Step 18200 | Train: 0.010191 | Validation: 0.008175
+Checkpoints conservés : ['model_A_step_17800.pt', 'model_A_step_18000.pt', 'model_A_step_18200.pt']
+Candidats à supprimer : ['model_A_step_17600.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_18200.pt
+Step 18400 | Train: 0.009560 | Validation: 0.007676
+Checkpoints conservés : ['model_A_step_18000.pt', 'model_A_step_18200.pt', 'model_A_step_18400.pt']
+Candidats à supprimer : ['model_A_step_17800.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_18400.pt
+Step 18600 | Train: 0.011290 | Validation: 0.007494
+Nouveau meilleur checkpoint : 18600 | Validation MSE : 0.007494
+Checkpoints conservés : ['model_A_step_18200.pt', 'model_A_step_18400.pt', 'model_A_step_18600.pt']
+Candidats à supprimer : ['model_A_step_18000.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_18600.pt
+Step 18800 | Train: 0.010645 | Validation: 0.007768
+Checkpoints conservés : ['model_A_step_18400.pt', 'model_A_step_18600.pt', 'model_A_step_18800.pt']
+Candidats à supprimer : ['model_A_step_18200.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_18800.pt
+Step 19000 | Train: 0.012111 | Validation: 0.007455
+Nouveau meilleur checkpoint : 19000 | Validation MSE : 0.007455
+Checkpoints conservés : ['model_A_step_18600.pt', 'model_A_step_18800.pt', 'model_A_step_19000.pt']
+Candidats à supprimer : ['model_A_step_18400.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_19000.pt
+Step 19200 | Train: 0.010816 | Validation: 0.007609
+Checkpoints conservés : ['model_A_step_18800.pt', 'model_A_step_19000.pt', 'model_A_step_19200.pt']
+Candidats à supprimer : ['model_A_step_18600.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_19200.pt
+Step 19400 | Train: 0.011359 | Validation: 0.007779
+Checkpoints conservés : ['model_A_step_19000.pt', 'model_A_step_19200.pt', 'model_A_step_19400.pt']
+Candidats à supprimer : ['model_A_step_18800.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_19400.pt
+Step 19600 | Train: 0.009973 | Validation: 0.007654
+Checkpoints conservés : ['model_A_step_19200.pt', 'model_A_step_19400.pt', 'model_A_step_19600.pt']
+Candidats à supprimer : ['model_A_step_19000.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_19600.pt
+Step 19800 | Train: 0.011321 | Validation: 0.007874
+Checkpoints conservés : ['model_A_step_19400.pt', 'model_A_step_19600.pt', 'model_A_step_19800.pt']
+Candidats à supprimer : ['model_A_step_19200.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_19800.pt
+Step 20000 | Train: 0.010834 | Validation: 0.007462
+Checkpoints conservés : ['model_A_step_19600.pt', 'model_A_step_19800.pt', 'model_A_step_20000.pt']
+Candidats à supprimer : ['model_A_step_19400.pt']
+Nettoyage terminé.
+Checkpoint : model_A_step_20000.pt
+Session terminée : 151.4 min

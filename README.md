@@ -205,3 +205,19 @@ evaluation protocols differ.
 
 Model C and the ExDark downstream detection
 evaluation were not completed within the project scope.
+
+
+## Model B — Reproducibility limitations
+
+The trained Model B checkpoint at iteration 19,000
+and its original per-image evaluation files were lost
+following a cloud storage synchronization failure.
+
+Aggregate metrics, training logs and illumination maps
+were recovered from the executed Model B notebook.
+
+No earlier checkpoint was substituted.
+Full-resolution Model B test outputs are unavailable.
+
+The generated dataset currently contains 217 images
+restored by Model A: 102 validation and 115 test images.

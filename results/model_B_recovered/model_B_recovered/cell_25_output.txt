@@ -1,0 +1,5 @@
+Luminosité moyenne : sombre 0.053 | référence 0.509 | B 0.526
+PSNR 1 échantillon, 50 pas      : 11.88
+PSNR moyenne de 4 échantillons  : 17.09
+PSNR 1 échantillon, 200 pas     : 11.87
+PSNR après recalage luminosité  : 15.98

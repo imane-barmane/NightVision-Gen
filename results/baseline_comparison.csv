@@ -1,0 +1,5 @@
+method,PSNR_dB,SSIM,evaluation,number_of_images,resolution
+Low,7.9646,0.1699,Corrected validation,102,600x400
+Gamma,15.3652,0.4877,Corrected validation,102,600x400
+CLAHE,9.423,0.2937,Corrected validation,102,600x400
+Direct U-Net,17.2247,0.6883,Corrected validation,102,600x400

@@ -1,0 +1,3 @@
+Model,Mean_PSNR_dB,Reported_std_dB,Seeds,Validation_patches,Patch_size,Protocol
+Diffusion A,11.69,0.33,4,102,128x128,Historical split
+Diffusion B,11.79,0.36,4,102,128x128,Historical split

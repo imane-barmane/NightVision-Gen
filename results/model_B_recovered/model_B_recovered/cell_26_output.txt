@@ -1,0 +1,8 @@
+          psnr   ssim
+seed_k               
+0       11.543  0.590
+1       11.694  0.592
+2       12.311  0.607
+3       11.593  0.588
+moyenne sur graines : {'psnr': 11.7851, 'ssim': 0.5945}
+écart-type entre graines : {'psnr': 0.3559, 'ssim': 0.0088}

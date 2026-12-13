@@ -2,13 +2,22 @@
 import torch
 
 
+def _randn(shape, device, generator=None, dtype=torch.float32):
+    """Bruit gaussien robuste au device : si le generator vit sur un autre device que
+    `device` (ex. generator CPU + modèle GPU), le bruit est tiré sur le device du
+    generator puis déplacé, au lieu de lever une erreur. Sans generator : RNG global."""
+    if generator is None:
+        return torch.randn(shape, device=device, dtype=dtype)
+    return torch.randn(shape, device=generator.device, dtype=dtype, generator=generator).to(device)
+
+
 def ddim_timesteps(T, steps):
     """Sous-séquence uniforme de pas, de T-1 à 0."""
     ts = torch.linspace(0, T - 1, steps).round().long()
     return ts.flip(0).tolist()
 
 
-def _ddim_update(diff, x_t, eps, t, t_prev, eta, clip=True):
+def _ddim_update(diff, x_t, eps, t, t_prev, eta, clip=True, generator=None):
     ac_t = diff.alphas_cumprod[t]
     ac_prev = diff.alphas_cumprod[t_prev] if t_prev >= 0 else torch.tensor(1.0, device=x_t.device)
     x0 = (x_t - (1 - ac_t).sqrt() * eps) / ac_t.sqrt()
@@ -17,7 +26,7 @@ def _ddim_update(diff, x_t, eps, t, t_prev, eta, clip=True):
         eps = (x_t - ac_t.sqrt() * x0) / (1 - ac_t).sqrt()  # eps cohérent avec x0 clippé
     sigma = eta * ((1 - ac_prev) / (1 - ac_t)).sqrt() * (1 - ac_t / ac_prev).sqrt()
     dir_xt = (1 - ac_prev - sigma ** 2).clamp(min=0).sqrt() * eps
-    noise = sigma * torch.randn_like(x_t) if eta > 0 else 0.0
+    noise = sigma * _randn(x_t.shape, x_t.device, generator, x_t.dtype) if eta > 0 else 0.0
     return ac_prev.sqrt() * x0 + dir_xt + noise
 
 
@@ -25,13 +34,13 @@ def _ddim_update(diff, x_t, eps, t, t_prev, eta, clip=True):
 def ddim_sample(diff, cond, steps=50, eta=0.0, out_channels=3, generator=None):
     """DDIM sur des patches (B, C, H, W). eta=0 : déterministe (à partir du bruit initial)."""
     b, _, h, w = cond.shape
-    x = torch.randn(b, out_channels, h, w, device=cond.device, generator=generator)
+    x = _randn((b, out_channels, h, w), cond.device, generator)
     ts = ddim_timesteps(diff.T, steps)
     for i, t in enumerate(ts):
         t_prev = ts[i + 1] if i + 1 < len(ts) else -1
         tt = torch.full((b,), t, device=cond.device, dtype=torch.long)
         eps = diff.predict_noise(x, tt, cond)
-        x = _ddim_update(diff, x, eps, t, t_prev, eta, clip=diff.clip_x0)
+        x = _ddim_update(diff, x, eps, t, t_prev, eta, clip=diff.clip_x0, generator=generator)
     return x.clamp(-1, 1)
 
 
@@ -65,7 +74,7 @@ def ddim_sample_full(diff, cond_full, patch=128, stride=64, steps=50, eta=0.0,
     coords = [(y, x) for y in _positions(H, patch, stride) for x in _positions(W, patch, stride)]
     win = _window(patch, dev)
 
-    x = torch.randn(1, out_channels, H, W, device=dev, generator=generator)
+    x = _randn((1, out_channels, H, W), dev, generator)
     ts = ddim_timesteps(diff.T, steps)
     for i, t in enumerate(ts):
         t_prev = ts[i + 1] if i + 1 < len(ts) else -1
@@ -81,5 +90,5 @@ def ddim_sample_full(diff, cond_full, patch=128, stride=64, steps=50, eta=0.0,
                 eps_acc[:, :, y:y + patch, xx:xx + patch] += ep[k:k + 1] * win
                 w_acc[:, :, y:y + patch, xx:xx + patch] += win
         eps = eps_acc / w_acc
-        x = _ddim_update(diff, x, eps, t, t_prev, eta, clip=diff.clip_x0)
+        x = _ddim_update(diff, x, eps, t, t_prev, eta, clip=diff.clip_x0, generator=generator)
     return x.clamp(-1, 1)

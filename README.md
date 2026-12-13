@@ -149,3 +149,75 @@ Les éventuels codes externes repris ou adaptés seront déclarés au fur et à 
 - [ ] Évaluation sur ExDark
 - [ ] Étude d'ablation
 - [ ] Rapport scientifique
+
+
+## AI Assistance and External Resources
+
+### AI Assistance
+
+ChatGPT was used as an assistance tool throughout
+the development of NightVision Gen, including:
+
+- Technical explanations and architecture design assistance.
+- Code generation, debugging and implementation support.
+- Experimental protocol design and result interpretation.
+- Documentation and scientific writing assistance.
+
+The project authors executed the experiments,
+reviewed the implementations and remain responsible
+for the submitted work and reported results.
+
+### External Resources
+
+The project relies on the following external resources:
+
+- PyTorch and Torchvision.
+- NumPy, Pandas, OpenCV and scikit-image.
+- Matplotlib, Pillow and tqdm.
+- KaggleHub and Hugging Face Hub.
+- Google Colab and Kaggle Notebooks.
+
+### Scientific Foundations
+
+The implemented architectures and algorithms are
+based on established research:
+
+- U-Net (Ronneberger et al., 2015).
+- DDPM (Ho et al., 2020).
+- DDIM (Song et al., 2021).
+- Retinex-based low-light image enhancement.
+
+### Datasets
+
+- LOL-v1:
+  https://www.kaggle.com/datasets/soumikrakshit/lol-dataset
+- LOL-v2 Real:
+  https://huggingface.co/datasets/okhater/lolv2-real
+
+### Training and Experimental Integrity
+
+The neural networks were trained from scratch,
+without pretrained model weights.
+
+Historical diffusion experiments and corrected-split
+experiments are reported separately because their
+evaluation protocols differ.
+
+Model C and the ExDark downstream detection
+evaluation were not completed within the project scope.
+
+
+## Model B — Reproducibility limitations
+
+The trained Model B checkpoint at iteration 19,000
+and its original per-image evaluation files were lost
+following a cloud storage synchronization failure.
+
+Aggregate metrics, training logs and illumination maps
+were recovered from the executed Model B notebook.
+
+No earlier checkpoint was substituted.
+Full-resolution Model B test outputs are unavailable.
+
+The generated dataset currently contains 217 images
+restored by Model A: 102 validation and 115 test images.

@@ -1,0 +1,2 @@
+model,patch_size,batch_size,learning_rate,steps,parameters,gpu,amp,elapsed_seconds,seconds_per_update,peak_memory_gib,mean_mse_first_20,mean_mse_last_20
+A,128,8,0.0001,100,25306691,Tesla T4,True,26.88390522500049,0.2688390522500049,3.0007996559143066,0.5587267622351646,0.0722944788634777

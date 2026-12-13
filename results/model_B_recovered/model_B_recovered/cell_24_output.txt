@@ -1,0 +1,8 @@
+Checkpoint B évalué : étape 19000 (poids EMA)
+           psnr    ssim
+method                 
+B       11.5430  0.5902
+clahe   14.0523  0.3862
+gamma   16.1691  0.5519
+low      6.8646  0.1210
+Référence A (étape 20 000, EMA) : PSNR 11.4103 | SSIM 0.5902

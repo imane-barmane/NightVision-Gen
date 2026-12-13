@@ -1,0 +1,2 @@
+gamma* = 0.2 (16.19 dB) | CLAHE* = clip 40.0, tuile 2 (15.12 dB)
+ATTENTION : optimum sur un bord de grille -> élargir la grille

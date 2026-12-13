@@ -1,0 +1,1 @@
+CLAHE* = clip 40.0, tuile 1 (15.66 dB)

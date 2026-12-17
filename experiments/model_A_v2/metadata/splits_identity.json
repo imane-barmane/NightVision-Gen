@@ -1,0 +1,32 @@
+{
+  "partition": "splits_corrected_v2",
+  "csv_sha256": {
+    "train": "f55cf78fcf067c39547699a2ecdb655c6190cf6d019e6f9860260dc3e0c6964d",
+    "validation": "8bcaa995a705002f7c96be7faebc4c9a709c868dab3a4327134062a6d345065b",
+    "test": "2b63eedd579cc6f7e77b592cd221a289fb6da21f696fd31f9416d556c6d99cec"
+  },
+  "rows": {
+    "train": 855,
+    "validation": 102,
+    "test": 115
+  },
+  "rule": "retirer du train toute paire reli\u00e9e \u00e0 la validation par Low/High identique ou groupe de sc\u00e8nes (composantes connexes)",
+  "resolved_dirs": {
+    "LOL-v1 Test": [
+      "/kaggle/input/datasets/soumikrakshit/lol-dataset/lol_dataset/eval15/low",
+      "/kaggle/input/datasets/soumikrakshit/lol-dataset/lol_dataset/eval15/high"
+    ],
+    "LOL-v1 Train": [
+      "/kaggle/input/datasets/soumikrakshit/lol-dataset/lol_dataset/our485/low",
+      "/kaggle/input/datasets/soumikrakshit/lol-dataset/lol_dataset/our485/high"
+    ],
+    "LOL-v2 Train": [
+      "/tmp/data_raw/lolv2-real/Train/Input",
+      "/tmp/data_raw/lolv2-real/Train/GT"
+    ],
+    "LOL-v2 Test": [
+      "/tmp/data_raw/lolv2-real/Test/Input",
+      "/tmp/data_raw/lolv2-real/Test/GT"
+    ]
+  }
+}

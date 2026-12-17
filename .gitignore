@@ -260,3 +260,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+*.tmp
+experiments/model_A_v2/checkpoints/
+experiments/model_A_v2/generated_images/

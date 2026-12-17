@@ -1,0 +1,27 @@
+{
+  "gamma": 0.25,
+  "clahe_clip_tile": [
+    20.0,
+    4
+  ],
+  "selection": "PSNR moyen, validation, images enti\u00e8res",
+  "direct_unet_v2": {
+    "800": {
+      "iters": 800,
+      "params": 514819,
+      "lr": 0.001,
+      "seed": 42,
+      "train_seconds": 56.6,
+      "peak_mem_gib": 0.51
+    },
+    "3000": {
+      "iters": 3000,
+      "params": 514819,
+      "lr": 0.001,
+      "seed": 42,
+      "train_seconds": 212.5,
+      "peak_mem_gib": 0.514
+    }
+  },
+  "train_partition": "splits_corrected_v2 (855 paires)"
+}

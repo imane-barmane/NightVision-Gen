@@ -1,0 +1,6 @@
+exp_id,native_resolution,patch_size,phys_batch,eff_batch,accum,lr,base_ch,updates,amp,ema,status,comment,params,micro_batches,optimizer_updates,skipped_amp,patches_seen,peak_mem_gib,sec_per_update,train_loss_last10,est_hours_50k,val_loss,psnr,ssim,quick_eval_s
+R128_pb8,600x400,128,8,8,1,0.0002,64,60,True,0.995,ok,"PSNR/SSIM : DDIM 10 pas sur 16 patches, modèle quasi non entraîné (non interprétable)",25306691,60,60,0,480,2.899,0.2483,0.07221,3.45,0.0905,10.22,0.05,6.7
+R192_pb8,600x400,192,8,8,1,0.0002,64,60,True,0.995,ok,"PSNR/SSIM : DDIM 10 pas sur 16 patches, modèle quasi non entraîné (non interprétable)",25306691,60,60,0,480,5.955,0.5308,0.06828,7.37,0.09043,11.13,0.0807,13.5
+R256_pb8,600x400,256,8,8,1,0.0002,64,60,True,0.995,ok,"PSNR/SSIM : DDIM 10 pas sur 16 patches, modèle quasi non entraîné (non interprétable)",25306691,60,60,0,480,10.27,0.9201,0.09813,12.78,0.07587,10.988,0.0624,23.6
+R384_pb8,600x400,384,8,8,1,0.0002,64,60,True,0.995,OOM,"CUDA out of memory : CUDA out of memory. Tried to allocate 576.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 222.81 MiB is free. Including non-PyTorch memory, this proces",25306691
+R384_pb4,600x400,384,4,8,2,0.0002,64,60,True,0.995,ok,"PSNR/SSIM : DDIM 10 pas sur 16 patches, modèle quasi non entraîné (non interprétable)",25306691,120,60,0,480,11.869,2.227,0.07342,30.93,0.06197,10.343,0.0518,52.3

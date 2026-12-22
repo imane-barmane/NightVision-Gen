@@ -1,0 +1,39 @@
+{
+  "step": 1000,
+  "value": 15.736232786239269,
+  "criterion": "psnr",
+  "checkpoint": "C_pilot_best_ema.pt",
+  "metrics": {
+    "val_loss": 0.028326875123871015,
+    "val_edge_loss": 0.008142082922288454,
+    "val_total_loss": 0.029141083537765285,
+    "psnr": 15.736232786239269,
+    "ssim": 0.4807074964046478
+  },
+  "config": {
+    "patch": 128,
+    "base_ch": 64,
+    "lr": 0.0002,
+    "weight_decay": 0.0001,
+    "eff_bs": 8,
+    "phys_bs": 8,
+    "accum": 1,
+    "ema_decay": 0.995,
+    "timesteps": 1000,
+    "schedule": "linear",
+    "seed": 42,
+    "amp": "fp16",
+    "clip_grad": 1.0,
+    "attn_res": 16,
+    "model": "C",
+    "in_channels": 7,
+    "sigma": 5.0,
+    "lambda_edge": 0.1,
+    "total_updates": 20000
+  },
+  "splits": {
+    "train": "f55cf78fcf067c39547699a2ecdb655c6190cf6d019e6f9860260dc3e0c6964d",
+    "validation": "8bcaa995a705002f7c96be7faebc4c9a709c868dab3a4327134062a6d345065b",
+    "test": "2b63eedd579cc6f7e77b592cd221a289fb6da21f696fd31f9416d556c6d99cec"
+  }
+}

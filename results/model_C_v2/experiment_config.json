@@ -1,0 +1,21 @@
+{
+    "patch": 128,
+    "base_ch": 64,
+    "lr": 0.0002,
+    "weight_decay": 0.0001,
+    "eff_bs": 8,
+    "phys_bs": 8,
+    "accum": 1,
+    "ema_decay": 0.995,
+    "timesteps": 1000,
+    "schedule": "linear",
+    "seed": 42,
+    "amp": "fp16",
+    "clip_grad": 1.0,
+    "attn_res": 16,
+    "model": "C",
+    "in_channels": 7,
+    "sigma": 5.0,
+    "lambda_edge": 0.1,
+    "total_updates": 20000
+}

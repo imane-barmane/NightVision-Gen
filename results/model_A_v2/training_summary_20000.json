@@ -1,0 +1,64 @@
+{
+    "step": 20000,
+    "config": {
+        "patch": 128,
+        "base_ch": 64,
+        "lr": 0.0002,
+        "weight_decay": 0.0001,
+        "eff_bs": 8,
+        "phys_bs": 8,
+        "accum": 1,
+        "ema_decay": 0.995,
+        "timesteps": 1000,
+        "schedule": "linear",
+        "seed": 42,
+        "amp": "fp16",
+        "clip_grad": 1.0,
+        "attn_res": 16
+    },
+    "counters": {
+        "micro_batches": 20000,
+        "skipped_amp": 4,
+        "patches_seen": 160000,
+        "gpu_seconds": 5330.475883121979,
+        "resumes": 4
+    },
+    "gpu": "Tesla T4",
+    "gpu_minutes": 88.84126471869965,
+    "best_psnr": {
+        "step": 1000.0,
+        "train_loss": 0.02796,
+        "optimizer_updates": 1000.0,
+        "skipped_amp": 0.0,
+        "micro_batches": 1000.0,
+        "patches_seen": 8000.0,
+        "gpu_seconds": 261.7,
+        "val_loss": 0.028799626058624947,
+        "psnr": 15.740862428538875,
+        "ssim": 0.49225883185863495
+    },
+    "best_ssim": {
+        "step": 8000.0,
+        "train_loss": 0.013432,
+        "optimizer_updates": 8000.0,
+        "skipped_amp": 0.0,
+        "micro_batches": 8000.0,
+        "patches_seen": 64000.0,
+        "gpu_seconds": 2128.6,
+        "val_loss": 0.0164124894705738,
+        "psnr": 13.841154393816625,
+        "ssim": 0.6603559503952662
+    },
+    "best_val_loss": {
+        "step": 18000.0,
+        "train_loss": 0.010986,
+        "optimizer_updates": 17997.0,
+        "skipped_amp": 3.0,
+        "micro_batches": 18000.0,
+        "patches_seen": 144000.0,
+        "gpu_seconds": 4796.9,
+        "val_loss": 0.013297465068485597,
+        "psnr": 12.469498814076944,
+        "ssim": 0.6482528025905291
+    }
+}

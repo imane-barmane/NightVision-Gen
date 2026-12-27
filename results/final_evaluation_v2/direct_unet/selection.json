@@ -1,0 +1,5 @@
+{
+    "selected_step": 3000,
+    "criterion": "validation_psnr",
+    "validation_images": 102
+}

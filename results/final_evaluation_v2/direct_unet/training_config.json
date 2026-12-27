@@ -1,0 +1,13 @@
+{
+    "architecture": "Residual Direct U-Net",
+    "parameters": 514819,
+    "training_pairs": 855,
+    "patch_size": 128,
+    "batch_size": 8,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "loss": "L1",
+    "training_steps": 3000,
+    "seed": 42,
+    "selected_step": 3000
+}

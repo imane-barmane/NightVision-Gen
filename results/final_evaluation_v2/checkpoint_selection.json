@@ -1,0 +1,24 @@
+{
+    "selection_split": "validation",
+    "criterion": "maximum_psnr",
+    "training_budget": 20000,
+    "model_A": {
+        "checkpoint_step": 1000,
+        "checkpoint": "A_pilot_best_ema.pt",
+        "validation_psnr": 15.5663
+    },
+    "model_C": {
+        "checkpoint_step": 1000,
+        "checkpoint": "C_pilot_best_ema.pt",
+        "validation_psnr": 15.4571
+    },
+    "inference": {
+        "patch_size": 128,
+        "stride": 64,
+        "ddim_steps": 25,
+        "eta": 0.0,
+        "seed": 42,
+        "retinex_sigma": 5.0,
+        "lambda_edge": 0.1
+    }
+}

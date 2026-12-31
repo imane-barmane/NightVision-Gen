@@ -1,0 +1,10 @@
+group,image_index,dataset,image
+Best,3,LOL-v1 Test,669.png
+Best,54,LOL-v2 Test,00713.png
+Best,73,LOL-v2 Test,00737.png
+Median,65,LOL-v2 Test,00739.png
+Median,108,LOL-v2 Test,00702.png
+Median,87,LOL-v2 Test,00781.png
+Worst,0,LOL-v1 Test,780.png
+Worst,2,LOL-v1 Test,493.png
+Worst,114,LOL-v2 Test,00769.png
